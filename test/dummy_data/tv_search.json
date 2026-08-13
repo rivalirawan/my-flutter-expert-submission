@@ -1,0 +1,25 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "backdrop_path": "/path.jpg",
+      "first_air_date": "2011-04-17",
+      "genre_ids": [
+        10765,
+        18,
+        10759
+      ],
+      "id": 1399,
+      "name": "Game of Thrones",
+      "original_language": "en",
+      "original_name": "Game of Thrones",
+      "overview": "Seven noble families fight for control of the mythical land of Westeros.",
+      "popularity": 369.594,
+      "poster_path": "/u3bZgnGQ9T01sWNhyve4z0wH0Hl.jpg",
+      "vote_average": 8.4,
+      "vote_count": 11500
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 1
+}

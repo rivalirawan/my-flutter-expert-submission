@@ -1,8 +1,12 @@
 import 'package:ditonton/data/models/movie_table.dart';
+import 'package:ditonton/data/models/tv_table.dart';
 import 'package:ditonton/domain/entities/genre.dart';
 import 'package:ditonton/domain/entities/movie.dart';
 import 'package:ditonton/domain/entities/movie_detail.dart';
+import 'package:ditonton/domain/entities/tv.dart';
+import 'package:ditonton/domain/entities/tv_detail.dart';
 
+// --- Movie Dummy Objects ---
 final testMovie = Movie(
   adult: false,
   backdropPath: '/muth4OYamXf41G2evdrLEg8d3om.jpg',
@@ -56,4 +60,65 @@ final testMovieMap = {
   'overview': 'overview',
   'posterPath': 'posterPath',
   'title': 'title',
+};
+
+// --- TV Series Dummy Objects ---
+final testTv = Tv(
+  backdropPath: '/path.jpg',
+  genreIds: [1, 2, 3],
+  id: 1,
+  originalName: 'Original Name',
+  overview: 'Overview',
+  popularity: 1.0,
+  posterPath: '/path.jpg',
+  firstAirDate: '2020-05-05',
+  name: 'Name',
+  voteAverage: 1.0,
+  voteCount: 1,
+);
+
+final testTvList = [testTv];
+
+final testTvDetail = TvDetail(
+  backdropPath: 'backdropPath',
+  genres: [Genre(id: 1, name: 'Action')],
+  id: 1,
+  originalName: 'originalName',
+  overview: 'overview',
+  posterPath: 'posterPath',
+  firstAirDate: 'firstAirDate',
+  name: 'name',
+  voteAverage: 1,
+  voteCount: 1,
+  seasons: [
+    Season(
+      episodeCount: 10,
+      id: 1,
+      name: 'Season 1',
+      overview: 'overview',
+      posterPath: 'posterPath',
+      seasonNumber: 1,
+    )
+  ],
+);
+
+final testWatchlistTv = Tv.watchlist(
+  id: 1,
+  name: 'name',
+  posterPath: 'posterPath',
+  overview: 'overview',
+);
+
+final testTvTable = TvTable(
+  id: 1,
+  name: 'name',
+  posterPath: 'posterPath',
+  overview: 'overview',
+);
+
+final testTvMap = {
+  'id': 1,
+  'overview': 'overview',
+  'posterPath': 'posterPath',
+  'name': 'name',
 };

@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="../../../report_style.css">
+  <title class="headTitle">Coverage Report - lcov.info</title>
+</head>
+
+<body>
+  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tbody>
+      <tr>
+        <td class="title">Code Coverage Report</td>
+      </tr>
+      <tr>
+        <td class="ruler" height="3px"></td>
+      </tr>
+
+      <tr>
+        <td width="100%">
+          <table cellpadding="1" border="0" width="100%">
+            <tbody>
+              <tr>
+                <td width="10%" class="headerItem">Current view:</td>
+                <td width="35%" class="headerValue currentFileName">
+                  <a class="topLevelAnchor" href="../../../index.html">
+                    top level
+                  </a>
+                  -
+                  <a class="currentDirPath" href="index.html">lib/data/datasources/db</a> - database_helper.dart</td>
+                <td width="5%"></td>
+                <td width="15%"></td>
+                <td width="10%" class="headerCovTableHead">Hit</td>
+                <td width="10%" class="headerCovTableHead">Total</td>
+                <td width="15%" class="headerCovTableHead">Coverage</td>
+              </tr>
+              <tr>
+                <td class="headerItem">Test:</td>
+                <td class="headerValue traceFileName">lcov.info</td>
+                <td></td>
+                <td class="headerItem">Lines:</td>
+                <td class="headerCovTableEntry linesHit">0</td>
+                <td class="headerCovTableEntry linesFound">26</td>
+                <td class="covValue headerCovTableEntryLo">0.00 %</td>
+              </tr>
+              <tr>
+                <td class="headerItem">Date:</td>
+                <td class="headerValue lastTraceFileModificationDate">2026-08-05 07:07:11.000</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td height="3px"></td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="ruler" height="3px"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table cellpadding="0" cellspacing="0" border="0">
+    <tbody>
+      <tr>
+        <td><br></td>
+      </tr>
+      <tr>
+        <td>
+          <pre class="sourceHeading">          Line data    Source code</pre>
+          <pre class="source"><a name="replace.with.line.number"><span class="lineNum">       1 </span><span class="sourceLine">            : import 'dart:async';</span>
+</a><a name="replace.with.line.number"><span class="lineNum">       2 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">       3 </span><span class="sourceLine">            : import 'package:ditonton/data/models/movie_table.dart';</span>
+</a><a name="replace.with.line.number"><span class="lineNum">       4 </span><span class="sourceLine">            : import 'package:sqflite/sqflite.dart';</span>
+</a><a name="replace.with.line.number"><span class="lineNum">       5 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">       6 </span><span class="sourceLine">            : class DatabaseHelper {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">       7 </span><span class="sourceLine">            :   static DatabaseHelper? _databaseHelper;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">       8 </span><span class="sourceLine lineNoCov">          0 :   DatabaseHelper._instance() {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">       9 </span><span class="sourceLine">            :     _databaseHelper = this;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      10 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      11 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      12 </span><span class="sourceLine lineNoCov">          0 :   factory DatabaseHelper() =&gt; _databaseHelper ?? DatabaseHelper._instance();</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      13 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      14 </span><span class="sourceLine">            :   static Database? _database;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      15 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      16 </span><span class="sourceLine lineNoCov">          0 :   Future&lt;Database?&gt; get database async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      17 </span><span class="sourceLine">            :     if (_database == null) {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      18 </span><span class="sourceLine lineNoCov">          0 :       _database = await _initDb();</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      19 </span><span class="sourceLine">            :     }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      20 </span><span class="sourceLine">            :     return _database;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      21 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      22 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      23 </span><span class="sourceLine">            :   static const String _tblWatchlist = 'watchlist';</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      24 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      25 </span><span class="sourceLine lineNoCov">          0 :   Future&lt;Database&gt; _initDb() async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      26 </span><span class="sourceLine lineNoCov">          0 :     final path = await getDatabasesPath();</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      27 </span><span class="sourceLine lineNoCov">          0 :     final databasePath = '$path/ditonton.db';</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      28 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      29 </span><span class="sourceLine lineNoCov">          0 :     var db = await openDatabase(databasePath, version: 1, onCreate: _onCreate);</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      30 </span><span class="sourceLine">            :     return db;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      31 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      32 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      33 </span><span class="sourceLine lineNoCov">          0 :   void _onCreate(Database db, int version) async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      34 </span><span class="sourceLine lineNoCov">          0 :     await db.execute('''</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      35 </span><span class="sourceLine">            :       CREATE TABLE  $_tblWatchlist (</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      36 </span><span class="sourceLine">            :         id INTEGER PRIMARY KEY,</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      37 </span><span class="sourceLine">            :         title TEXT,</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      38 </span><span class="sourceLine">            :         overview TEXT,</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      39 </span><span class="sourceLine">            :         posterPath TEXT</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      40 </span><span class="sourceLine">            :       );</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      41 </span><span class="sourceLine">            :     ''');</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      42 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      43 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      44 </span><span class="sourceLine lineNoCov">          0 :   Future&lt;int&gt; insertWatchlist(MovieTable movie) async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      45 </span><span class="sourceLine lineNoCov">          0 :     final db = await database;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      46 </span><span class="sourceLine lineNoCov">          0 :     return await db!.insert(_tblWatchlist, movie.toJson());</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      47 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      48 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      49 </span><span class="sourceLine lineNoCov">          0 :   Future&lt;int&gt; removeWatchlist(MovieTable movie) async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      50 </span><span class="sourceLine lineNoCov">          0 :     final db = await database;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      51 </span><span class="sourceLine lineNoCov">          0 :     return await db!.delete(</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      52 </span><span class="sourceLine">            :       _tblWatchlist,</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      53 </span><span class="sourceLine">            :       where: 'id = ?',</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      54 </span><span class="sourceLine lineNoCov">          0 :       whereArgs: [movie.id],</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      55 </span><span class="sourceLine">            :     );</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      56 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      57 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      58 </span><span class="sourceLine lineNoCov">          0 :   Future&lt;Map&lt;String, dynamic&gt;?&gt; getMovieById(int id) async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      59 </span><span class="sourceLine lineNoCov">          0 :     final db = await database;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      60 </span><span class="sourceLine lineNoCov">          0 :     final results = await db!.query(</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      61 </span><span class="sourceLine">            :       _tblWatchlist,</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      62 </span><span class="sourceLine">            :       where: 'id = ?',</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      63 </span><span class="sourceLine lineNoCov">          0 :       whereArgs: [id],</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      64 </span><span class="sourceLine">            :     );</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      65 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      66 </span><span class="sourceLine lineNoCov">          0 :     if (results.isNotEmpty) {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      67 </span><span class="sourceLine lineNoCov">          0 :       return results.first;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      68 </span><span class="sourceLine">            :     } else {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      69 </span><span class="sourceLine">            :       return null;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      70 </span><span class="sourceLine">            :     }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      71 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      72 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      73 </span><span class="sourceLine lineNoCov">          0 :   Future&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; getWatchlistMovies() async {</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      74 </span><span class="sourceLine lineNoCov">          0 :     final db = await database;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      75 </span><span class="sourceLine lineNoCov">          0 :     final List&lt;Map&lt;String, dynamic&gt;&gt; results = await db!.query(_tblWatchlist);</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      76 </span><span class="sourceLine">            : </span>
+</a><a name="replace.with.line.number"><span class="lineNum">      77 </span><span class="sourceLine">            :     return results;</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      78 </span><span class="sourceLine">            :   }</span>
+</a><a name="replace.with.line.number"><span class="lineNum">      79 </span><span class="sourceLine">            : }</span>
+</a></pre>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+
+  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tbody>
+      <tr>
+        <td class="ruler" height="3px"></td>
+      </tr>
+      <tr>
+        <td class="versionInfo">
+          Generated by:
+          <a href="https://github.com/mrverdant13/coverde" target="_parent">
+            coverde
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+
+
+
+</body></html>

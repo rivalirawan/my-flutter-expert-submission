@@ -44,3 +44,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Sensitive & API Key files
+*.env
+.env
+lib/firebase_options.dart
+
+# Android Signing & Keys
+*.jks
+*.keystore
+key.properties
+android/app/google-services.json
+
+# iOS Credentials
+ios/Runner/GoogleService-Info.plist
