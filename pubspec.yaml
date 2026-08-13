@@ -38,6 +38,7 @@ dependencies:
   firebase_core: ^4.13.0
   firebase_analytics: ^12.4.6
   firebase_crashlytics: ^5.2.7
+  stream_transform: ^2.1.1
 
 dev_dependencies:
   mockito: ^5.0.8
