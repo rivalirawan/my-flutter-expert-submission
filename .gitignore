@@ -48,7 +48,6 @@ app.*.map.json
 # Sensitive & API Key files
 *.env
 .env
-lib/firebase_options.dart
 
 # Android Signing & Keys
 *.jks
